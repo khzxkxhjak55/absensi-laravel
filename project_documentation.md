@@ -20,8 +20,49 @@ Laravel 10.x MVC Monolith. The system is designed for **High Integrity** and **O
 
 ## 3. SYSTEM FLOWCHARTS
 
-### A. User Authentication & Role Redirection
-Explains the journey from landing page to the specific dashboard based on the user's authority.
+### A. Integrated Operational Flow (End-to-End User Journeys)
+This diagram illustrates the daily operational cycles for the three core roles within the system.
+
+```mermaid
+graph TD
+    subgraph "Admin Workflow (Oversight)"
+        A1[Login] --> A2[Admin Dashboard]
+        A2 --> A3[Manage Academic: Classes, Subjects]
+        A2 --> A4[Manage Users: Teachers, Students]
+        A2 --> A5[View Forensic Audit Logs]
+        A2 --> A6[Export Full Reports]
+    end
+
+    subgraph "Teacher Workflow (Session Control)"
+        T1[Login] --> T2[Teacher Dashboard]
+        T2 --> T3[Select Class/Subject]
+        T3 --> T4[Create Attendance: DRAFT]
+        T4 --> T5[Start Session: ACTIVE]
+        T5 --> T6[Dynamic QR Rotation]
+        T6 --> T7[End Session: CLOSED]
+        T7 --> T8[Auto-Alpha Process]
+        T7 -.-> T9[Optional: Reopen Session]
+    end
+
+    subgraph "Student Workflow (Participation)"
+        S1[Login] --> S2[Student Dashboard]
+        S2 --> S3[Open Attendance Scanner]
+        S3 --> S4[Scan Teacher QR]
+        S4 --> S5{Security: GPS/HMAC}
+        S5 -- Pass --> S6[Mark Attendance]
+        S5 -- Fail --> S3
+        S6 --> S7[View Personal History]
+    end
+
+    %% Inter-Role Relationships
+    T5 -- "Generates QR for" --> S4
+    S6 -- "Provides Data for" --> A6
+    A4 -- "Controls Access for" --> T1
+    A4 -- "Controls Access for" --> S1
+```
+
+### B. User Entry & Authentication Flow
+Focuses on the security gate and initial redirection logic.
 
 ```mermaid
 graph TD
@@ -40,8 +81,8 @@ graph TD
     G -- Siswa --> J[Student Dashboard]
 ```
 
-### B. Attendance Session Lifecycle (State Machine)
-This diagram illustrates correctly how a session moves through different integrity levels, managed by the `AttendanceStateService`.
+### C. Attendance Session Lifecycle (State Machine)
+Managed by the `AttendanceStateService`, ensuring atomic state transitions.
 
 ```mermaid
 stateDiagram-v2
@@ -54,8 +95,8 @@ stateDiagram-v2
     LOCKED --> [*]: Final Report
 ```
 
-### C. Student Scan & Verification Flow (End-to-End)
-Detailed breakdown of the security and business logic executed during the `mark()` request.
+### D. Scan Verification sequence (Security Layer)
+Detailed security checks during a student's `mark()` request.
 
 ```mermaid
 sequenceDiagram
