@@ -20,7 +20,27 @@ Laravel 10.x MVC Monolith. The system is designed for **High Integrity** and **O
 
 ## 3. SYSTEM FLOWCHARTS
 
-### A. Attendance Session Lifecycle (State Machine)
+### A. User Authentication & Role Redirection
+Explains the journey from landing page to the specific dashboard based on the user's authority.
+
+```mermaid
+graph TD
+    A[Guest Access /] --> B{Authenticated?}
+    B -- No --> C[Landing Page /intro]
+    B -- Yes --> D[Dashboard Redirector]
+    
+    C --> E[Login Page /login]
+    E --> F{Validate Credentials}
+    F -- Fail --> E
+    F -- Success --> D
+    
+    D --> G{Check User Role}
+    G -- Admin --> H[Admin Dashboard]
+    G -- Guru --> I[Teacher Dashboard]
+    G -- Siswa --> J[Student Dashboard]
+```
+
+### B. Attendance Session Lifecycle (State Machine)
 This diagram illustrates correctly how a session moves through different integrity levels, managed by the `AttendanceStateService`.
 
 ```mermaid
@@ -34,7 +54,7 @@ stateDiagram-v2
     LOCKED --> [*]: Final Report
 ```
 
-### B. Student Scan & Verification Flow (End-to-End)
+### C. Student Scan & Verification Flow (End-to-End)
 Detailed breakdown of the security and business logic executed during the `mark()` request.
 
 ```mermaid
