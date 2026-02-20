@@ -9,20 +9,51 @@ Laravel 10.x MVC Monolith. The system is designed for **High Integrity** and **O
 
 ---
 
-## 2. TECH STACK ANALYSIS & PRODUCTION RATIONALE
-- **Backend (Laravel 10.x):** Chosen for its secure-by-default philosophy (Middleware, CSRF, XSS protection).
-- **Core (PHP 8.1+):** Leverages JIT and enhanced type safety for high-volume transactions.
-- **Database (MySQL/MariaDB):** Utilizing ACID transactions and **Composite Indexing** for performant rekap queries.
-- **Security (Sanctum/Breeze):** Provides session isolation and transient token management.
-- **Frontend (Alpine.js + Tailwind):** Zero-latency UI interactions (Live QR rotation, Camera state) without the overhead of a heavy SPA.
+## 2. SYSTEM OPERATIONAL MANUAL (Step-by-Step)
+
+### A. Admin Perspective (Infrastructure & Governance)
+Administrators manage the core data and ensure system security.
+1.  **Dashboard Overview:** View system-wide stats (total students, classes, and recent attendance activity).
+2.  **Master Data Management:**
+    *   **Classes:** Create and manage classes (e.g., "10-IPA-1").
+    *   **Subjects:** Define subjects (e.g., "Mathematics", "Science").
+    *   **User Management:** Register and role-assign Teachers and Students.
+3.  **Academic Alignment:** Link Teachers to specific Subjects and Classes.
+4.  **Forensic Auditing:** Access the "Audit Logs" to monitor every state change. Admins can verify the integrity of the database by checking the forensic hash chains.
+5.  **Compliance Reporting:** Generate and export attendance data into Excel/CSV for official records.
+
+### B. Teacher (Guru) Perspective (Daily Operations)
+Teachers are responsible for the execution of attendance sessions in class.
+1.  **Session Preparation:**
+    *   Select the current Class and Subject on the Teacher Dashboard.
+    *   Create a new attendance entry (Status: **DRAFT**).
+2.  **Launching the Session:**
+    *   Click "Start Session" to move the status to **ACTIVE**.
+    *   The system generates a unique QR code and a signed URL.
+3.  **Real-time Monitoring:**
+    *   The QR code rotates every 60 seconds automatically.
+    *   Teachers can monitor the live counter of students who successfully scanned.
+4.  **Finalizing Results:**
+    *   "Close Session" (Status: **CLOSED**): This triggers the system to automatically mark any remaining students who did not scan as **ALPA** (Absent).
+    *   Optionally "Reopen" if a student had technical issues (captured in audit logs).
+    *   "Lock Session" (Status: **LOCKED**): Finalizes the data, making it immutable and ready for admin archiving.
+
+### C. Student (Siswa) Perspective (Attendance Participation)
+Students perform the actual attendance marking via their mobile devices.
+1.  **Pre-Activity:** View recent history to verify past attendance.
+2.  **Marking Attendance:**
+    *   Click "Mark Attendance" to open the secure camera scanner.
+3.  **Verification Flow:**
+    *   **Scan:** Align the camera with the Teacher's rotating QR code.
+    *   **GPS Capture:** The system captures the device's location and accuracy.
+    *   **Integrity Check:** The app validates that the QR is current, the signature is valid, and the student is within the school's geofence.
+4.  **Success Confirmation:** Receive instant visual feedback (Green Success Page) and redirect back to the personal history page.
 
 ---
 
-## 3. SYSTEM OPERATIONAL FLOWS (Detailed)
+## 3. SYSTEM OPERATIONAL FLOWCHART (Detailed)
 
 ### A. The Admin Journey: Foundation & Oversight
-The Admin sets up the school's digital infrastructure and monitors system integrity.
-
 ```mermaid
 flowchart TD
     Start([Admin Login]) --> Dashboard[Admin Dashboard]
@@ -49,8 +80,6 @@ flowchart TD
 ```
 
 ### B. The Teacher Journey: Classroom Management
-How a teacher manages a real-time attendance session.
-
 ```mermaid
 flowchart TD
     Start([Teacher Login]) --> Dash[Teacher Dashboard]
@@ -75,8 +104,6 @@ flowchart TD
 ```
 
 ### C. The Student Journey: Attendance Marking
-The student's path from scanning to successful marking.
-
 ```mermaid
 flowchart TD
     Start([Student Login]) --> Dash[Student Dashboard]
@@ -106,60 +133,12 @@ flowchart TD
 
 ---
 
-## 4. TECHNICAL STATE & SECURITY DIAGRAMS
-
-### A. Attendance Session Lifecycle (State Machine)
-Managed by the `AttendanceStateService`, ensuring atomic state transitions.
-
-```mermaid
-stateDiagram-v2
-    [*] --> DRAFT: Guru Creates Session
-    DRAFT --> ACTIVE: startSession() \n (QR Activated)
-    ACTIVE --> CLOSED: endSession() \n (Auto-Alpha Applied)
-    CLOSED --> ACTIVE: reopenSession() \n (High-Audited)
-    CLOSED --> LOCKED: lockSession() \n (Admin Only)
-    LOCKED --> CLOSED: unlockSession() \n (Emergency Only)
-    LOCKED --> [*]: Final Report
-```
-
-### B. Scan Verification logic (Technical Sequence)
-Detailed security checks during a student's `mark()` request.
-
-```mermaid
-sequenceDiagram
-    participant S as Student App
-    participant C as SiswaController
-    participant DB as Database (Pessimistic Lock)
-    participant A as AuditLog
-
-    S->>C: Scan QR (GET Signed URL + GPS Data)
-    C->>C: Verify Signature (HMAC Validation)
-    alt Invalid Signature
-        C->>A: Log SCAN_FAILED
-        C-->>S: Error: Invalid Link
-    else Valid Signature
-        C->>C: Check Geofence & GPS Accuracy
-        alt Outside School or Low Accuracy
-            C->>A: Log SCAN_FAILED
-            C-->>S: Error: Location Mismatch
-        else Inside Geofence
-            C->>DB: Open Transaction & Lock Attendance Row
-            DB->>DB: Check Idempotency (Existing record?)
-            DB->>DB: Validate Token & Expiry
-            DB->>DB: Check Status (ACTIVE?)
-            alt Validation Fails
-                DB-->>C: Exception
-                C->>A: Log SCAN_FAILED
-                C-->>S: Error Message
-            else Validation Success
-                DB->>DB: Create AttendanceRecord (Hadir/Terlambat)
-                C->>A: Log SCAN_SUCCESS
-                DB-->>C: Commit Transaction
-                C-->>S: Redirect Dashboard (Success)
-            end
-        end
-    end
-```
+## 4. TECH STACK ANALYSIS & PRODUCTION RATIONALE
+- **Backend (Laravel 10.x):** Chosen for its secure-by-default philosophy (Middleware, CSRF, XSS protection).
+- **Core (PHP 8.1+):** Leverages JIT and enhanced type safety for high-volume transactions.
+- **Database (MySQL/MariaDB):** Utilizing ACID transactions and **Composite Indexing** for performant rekap queries.
+- **Security (Sanctum/Breeze):** Provides session isolation and transient token management.
+- **Frontend (Alpine.js + Tailwind):** Zero-latency UI interactions (Live QR rotation, Camera state) without the overhead of a heavy SPA.
 
 ---
 
