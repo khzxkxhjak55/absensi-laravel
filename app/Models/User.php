@@ -19,6 +19,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'username',
         'email',
         'password',
         'role',
@@ -68,6 +69,22 @@ class User extends Authenticatable
     public function student()
     {
         return $this->hasOne(Student::class);
+    }
+
+    /**
+     * Relationship to assessments (as a student).
+     */
+    public function assessments()
+    {
+        return $this->hasMany(Assessment::class, 'siswa_id');
+    }
+
+    /**
+     * Relationship to assessments given (as a teacher).
+     */
+    public function givenAssessments()
+    {
+        return $this->hasMany(Assessment::class, 'guru_id');
     }
 }
 

@@ -36,8 +36,8 @@
                 <div class="space-y-6">
                     <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-5xl shadow-xl text-white relative overflow-hidden">
                         <div class="relative z-10">
-                            <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center mb-6 text-xl">
-                                🔒
+                            <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center text-brand-purple">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A11.02 11.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
                             </div>
                             <h4 class="text-xl font-black mb-2">Simpan Perubahan</h4>
                             <p class="text-xs text-white/50 mb-8 leading-relaxed italic border-l-2 border-brand-purple pl-4">Pastikan nama mata pelajaran sudah sesuai dengan kurikulum terbaru.</p>

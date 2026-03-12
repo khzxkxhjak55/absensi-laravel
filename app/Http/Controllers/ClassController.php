@@ -19,6 +19,7 @@ class ClassController extends Controller
             ->when($grade, function ($query, $grade) {
                 return $query->where('grade', $grade);
             })
+            ->with(['waliKelas.user'])
             ->withCount('students')
             ->latest()
             ->paginate(15)
@@ -27,9 +28,21 @@ class ClassController extends Controller
         return view('admin.classes.index', compact('classes'));
     }
 
+    public function show(SchoolClass $school_class)
+    {
+        $school_class->load(['waliKelas.user', 'students.user']);
+        $students = $school_class->students->sortBy('user.name')->values();
+        
+        return view('admin.classes.show', [
+            'schoolClass' => $school_class,
+            'students'    => $students
+        ]);
+    }
+
     public function create()
     {
-        return view('admin.classes.create');
+        $teachers = \App\Models\Teacher::with('user')->get();
+        return view('admin.classes.create', compact('teachers'));
     }
 
     public function store(Request $request)
@@ -37,6 +50,7 @@ class ClassController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'grade' => 'required|string|max:50',
+            'wali_kelas_id' => 'nullable|exists:teachers,id',
         ]);
 
         SchoolClass::create($request->all());
@@ -46,9 +60,11 @@ class ClassController extends Controller
 
     public function edit(SchoolClass $school_class)
     {
+        $teachers = \App\Models\Teacher::with('user')->get();
         return view('admin.classes.edit', [
             'class' => $school_class,
-            'schoolClass' => $school_class // Adding alias for consistency with what logs showed
+            'schoolClass' => $school_class,
+            'teachers' => $teachers
         ]);
     }
 
@@ -57,6 +73,7 @@ class ClassController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'grade' => 'required|string|max:50',
+            'wali_kelas_id' => 'nullable|exists:teachers,id',
         ]);
 
         $school_class->update($request->all());

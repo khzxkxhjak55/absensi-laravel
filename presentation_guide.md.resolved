@@ -1,0 +1,119 @@
+# Panduan Presentasi: Sistem Absensi Siswa Fullstack (Laravel)
+
+Dokumen ini berisi penjelasan lengkap dan detail mengenai sistem yang telah dibangun untuk mempermudah kamu dalam melakukan presentasi.
+
+---
+
+## 1. Arsitektur Sistem (High-Level Overview)
+
+Sistem ini menggunakan arsitektur **Client-Server** yang berbasis web.
+*   **Frontend (Wajah Aplikasi)**: Menggunakan teknologi web modern untuk menampilkan antarmuka yang responsif dan elegan.
+*   **Backend (Otak Aplikasi)**: Berbasis Laravel yang menangani logika bisnis, autentikasi, dan pengolahan data.
+*   **Database (Gudang Data)**: Menggunakan MySQL untuk menyimpan data secara permanen dan terstruktur.
+
+**Analogi Sederhana**: Bayangkan sebuah restoran. **Frontend** adalah buku menu dan meja makan (tempat pelanggan berinteraksi), **Backend** adalah koki di dapur (yang memproses pesanan), dan **Database** adalah kulkas penyimpanan bahan makanan.
+
+---
+
+## 2. Teknologi yang Digunakan
+
+| Teknologi | Fungsi | Alasan Penggunaan |
+| :--- | :--- | :--- |
+| **Laravel 10/11** | Backend Framework | Keamanan tinggi, struktur rapi, dan fitur lengkap (Eloquent, Blade, Auth). |
+| **Flowbite (Tailwind CSS)** | UI Framework | Desain premium, modern, dan sangat responsif di berbagai perangkat. |
+| **MySQL** | Database Management | Standar industri, handal untuk data relasional, dan performa cepat. |
+| **Plus Jakarta Sans** | Typography (Font) | Memberikan kesan modern, bersih, dan profesional. |
+| **ApexCharts** | Sinkronisasi Data Visual | Menampilkan grafik statistik yang interaktif dan menarik. |
+| **SimpleSoftwareIO QR Code** | QR Generator | Untuk fitur absensi berbasis QR (lebih cepat dan minim manipulasi). |
+
+---
+
+## 3. Alur Kerja Sistem (Workflow)
+
+Berikut adalah perjalanan data dalam aplikasi:
+1.  **Login**: User masuk menggunakan email dan password. Sistem mengecek *Role* (Admin/Guru/Siswa) melalui middleware.
+2.  **Dashboard**: User diarahkan ke halaman utama yang menampilkan statistik khusus sesuai peran mereka.
+3.  **Proses Absensi (Guru)**:
+    *   Guru memilih kelas, mata pelajaran, dan tanggal.
+    *   Sistem menampilkan daftar siswa.
+    *   Guru mengisi status (Hadir/Sakit/Izin/Alpha) atau mengenerate **QR Code**.
+4.  **Proses Absensi (Siswa)**:
+    *   Siswa melakukan scan QR dari handphone mereka jika guru mengaktifkan mode QR.
+    *   Sistem memvalidasi token QR dan mengupdate status kehadiran secara otomatis.
+5.  **Penyimpanan**: Data masuk ke tabel `attendances` (header) dan `attendance_details` (detail per siswa).
+
+---
+
+## 4. Struktur Database
+
+Database ini dirancang secara **Normal** untuk menghindari duplikasi data.
+
+### Tabel Utama:
+*   **`users`**: Menyimpan kredensial login (Email, Password, Role).
+*   **[students](file:///c:/laragon/www/absensi-app/app/Models/Classes.php#15-19)**: Profil detail siswa (NIS, Nama). Berelasi dengan `users` dan [classes](file:///c:/laragon/www/absensi-app/app/Models/Teacher.php#26-31).
+*   **[teachers](file:///c:/laragon/www/absensi-app/app/Models/Subject.php#14-19)**: Profil detail guru (NIP, Nama). Berelasi dengan `users`.
+*   **[classes](file:///c:/laragon/www/absensi-app/app/Models/Teacher.php#26-31)**: Daftar kelas (X RPL 1, XI TKJ 2, dll).
+*   **[subjects](file:///c:/laragon/www/absensi-app/app/Models/Teacher.php#20-25)**: Daftar mata pelajaran (Matematika, B. Inggris, dll).
+*   **`teacher_subject_class`**: Tabel penghubung (Pivot) untuk menentukan guru mana mengajar mapel apa di kelas mana.
+*   **`attendances`**: Catatan utama absensi (ID Guru, ID Kelas, ID Mapel, Tanggal, QR Token).
+*   **`attendance_details`**: Catatan status tiap siswa per absensi (Hadir, Izin, Sakit, Alpha).
+
+---
+
+## 5. Fitur-Fitur Utama
+
+1.  **Role-Based Access Control (RBAC)**: Pembatasan akses fitur sesuai hak user (Admin tidak bisa mengabsen, Siswa tidak bisa mengedit data).
+2.  **Dashboard Interaktif**: Grafik statistik kehadiran mingguan menggunakan ApexCharts.
+3.  **Manajemen Master Data (Admin)**: CRUD (Create, Read, Update, Delete) Siswa, Guru, Kelas, dan Mapel.
+4.  **Penugasan Guru**: Fitur khusus untuk memetakan jadwal mengajar guru ke kelas/mapel tertentu.
+5.  **Multi-Mode Attendance**: Guru bisa mengabsen secara manual (daftar per siswa) atau melalui QR Code.
+6.  **Scan QR Code (Siswa)**: Absensi mandiri yang cepat menggunakan kamera smartphone.
+7.  **Riwayat & Rekap**: Laporan mendetail untuk guru dan riwayat pribadi untuk siswa.
+
+---
+
+## 6. Struktur Folder & File Penting
+
+*   **`app/Models/`**: Definisi struktur data dan relasi antar tabel.
+*   **`app/Http/Controllers/`**: Tempat logika utama aplikasi (misal: cara menghitung statistik dashboard).
+*   **`routes/web.php`**: Daftar alamat URL dan controller mana yang menanganinya.
+*   **`resources/views/`**: File antarmuka (UI) menggunakan sistem template Blade.
+*   **`database/migrations/`**: Skema database dalam bentuk kode (blueprint tabel).
+*   **`tailwind.config.js`**: Konfigurasi desain dan warna aplikasi.
+
+---
+
+## 7. API Endpoints (Rute Penting)
+
+*   `GET /dashboard`: Menampilkan statistik utama.
+*   `GET /admin/students`: Daftar pencarian dan filter siswa.
+*   `POST /admin/assign`: Menyimpan penugasan guru.
+*   `POST /guru/attendance/store`: Menyimpan data absensi hasil input guru.
+*   `GET /siswa/attendance/history`: Riwayat kehadiran siswa yang sedang login.
+
+---
+
+## 8. Autentikasi & Keamanan
+
+1.  **Hashed Password**: Password disimpan menggunakan algoritma Bcrypt (tidak bisa dibaca manusia di database).
+2.  **CSRF Protection**: Melindungi formulir dari serangan lintas situs (cross-site request forgery).
+3.  **Middleware Secure**: Memastikan user yang belum login tidak bisa mengakses halaman dalam, dan user hanya bisa membuka fitur sesuai role-nya.
+
+---
+
+## 9. Cara Menjalankan Aplikasi
+
+1.  **Clone/Copy Project** ke folder web server (misal: Laragon atau XAMPP).
+2.  **Instalasi**: Jalankan `composer install` dan `npm install`.
+3.  **Environment**: Buat file `.env`, atur koneksi database.
+4.  **Database**: Jalankan `php artisan migrate:fresh --seed` untuk membuat tabel dan data uji otomatis.
+5.  **Run**: Jalankan `php artisan serve` dan `npm run dev`.
+
+---
+
+## 10. Potensi Pengembangan
+
+*   **Notifikasi WhatsApp**: Mengirim pesan otomatis ke orang tua jika siswa tidak hadir (Alpha).
+*   **Geolokasi**: Membatasi scan QR hanya bisa dilakukan jika siswa berada di lingkungan sekolah (berdasarkan koordinat GPS).
+*   **Ekspor Excel/PDF**: Menambahkan fitur unduh laporan rekap bulanan secara otomatis.
+*   **Mobile App**: Membangun aplikasi Android/iOS khusus untuk scanning yang lebih lancar.

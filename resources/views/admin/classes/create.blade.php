@@ -32,10 +32,20 @@
 
                         <div>
                             <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2 px-1 block">Tingkat / Grade</label>
-                            <select name="grade" class="w-full px-5 py-3 rounded-2xl border-gray-50 bg-gray-50/50 focus:bg-white focus:border-brand-purple focus:ring-0 transition-all font-bold text-gray-800 cursor-pointer appearance-none">
+                            <select name="grade" class="w-full px-5 py-3 rounded-2xl border-gray-50 bg-gray-50/50 focus:bg-white focus:border-brand-purple focus:ring-0 transition-all font-bold text-gray-800 cursor-pointer appearance-none shadow-inner">
                                 <option value="10">Tingkat 10</option>
                                 <option value="11">Tingkat 11</option>
                                 <option value="12">Tingkat 12</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2 px-1 block">Wali Kelas (Homeroom Teacher)</label>
+                            <select name="wali_kelas_id" class="w-full px-5 py-3 rounded-2xl border-gray-50 bg-gray-50/50 focus:bg-white focus:border-brand-purple focus:ring-0 transition-all font-bold text-gray-800 cursor-pointer appearance-none shadow-inner">
+                                <option value="">-- Pilih Wali Kelas (Opsional) --</option>
+                                @foreach($teachers as $teacher)
+                                    <option value="{{ $teacher->id }}">{{ $teacher->user->name }} ({{ $teacher->nip }})</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
@@ -44,8 +54,8 @@
                 <div class="space-y-6">
                     <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-5xl shadow-xl text-white relative overflow-hidden">
                         <div class="relative z-10">
-                            <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center mb-6 text-xl">
-                                🏫
+                            <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center text-brand-purple">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
                             </div>
                             <h4 class="text-xl font-black mb-2">Simpan Kelas</h4>
                             <p class="text-xs text-white/50 mb-8 leading-relaxed italic border-l-2 border-brand-purple pl-4">Kelas baru akan langsung tersedia untuk pendaftaran siswa.</p>

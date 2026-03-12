@@ -7,8 +7,17 @@ use App\Models\Kelas;
 use App\Models\Siswa;
 use Illuminate\Http\Request;
 
+/**
+ * @class AbsensiController
+ * @brief Menangani pencatatan absensi manual oleh Admin atau Guru.
+ */
 class AbsensiController extends Controller
 {
+    /**
+     * Menampilkan daftar kelas untuk memilih sesi absensi.
+     * 
+     * @return \Illuminate\View\View
+     */
     public function index()
     {
         $kelas = Kelas::all();

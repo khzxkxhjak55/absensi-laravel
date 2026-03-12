@@ -93,8 +93,8 @@
                 <div class="space-y-6">
                     <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-5xl shadow-xl text-white relative overflow-hidden">
                         <div class="relative z-10">
-                            <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center mb-6 text-xl">
-                                ✨
+                            <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center mb-6 text-brand-purple">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-7.714 2.143L11 21l-2.143-7.857L1 12l7.714-2.143L11 3z"></path></svg>
                             </div>
                             <h4 class="text-xl font-black mb-2">Buat Akun</h4>
                             <p class="text-xs text-white/50 mb-8 leading-relaxed italic border-l-2 border-brand-purple pl-4">Pastikan alamat email unik dan kata sandi cukup kuat.</p>

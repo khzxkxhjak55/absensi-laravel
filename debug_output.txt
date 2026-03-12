@@ -1,0 +1,78 @@
+--- SCHOOL CLASSES ---
+ID: 3 - Name: X AKKUL 1
+ID: 4 - Name: X AKKUL 2
+ID: 5 - Name: X AKKUL 3
+ID: 6 - Name: X AKKUL 4
+ID: 7 - Name: X MPLB 1
+ID: 8 - Name: X MPLB 2
+ID: 9 - Name: X MPLB 3
+ID: 10 - Name: X MPLB 4
+ID: 11 - Name: X MPLB 5
+ID: 12 - Name: X PPLG 1
+ID: 13 - Name: X PPLG 2
+ID: 14 - Name: X PPLG 3
+ID: 15 - Name: X PS 1
+ID: 16 - Name: X PS 2
+ID: 17 - Name: X PS 3
+ID: 18 - Name: X TJKT 1
+ID: 19 - Name: X TJKT 2
+ID: 20 - Name: X TJKT 3
+ID: 21 - Name: XI AKKUL-AK 1
+ID: 22 - Name: XI AKKUL-AK 2
+ID: 23 - Name: XI AKKUL-AK 3
+ID: 24 - Name: XI AKKUL-PB 1
+ID: 25 - Name: XI MPLB-ML 1
+ID: 26 - Name: XI MPLB-ML 2
+ID: 27 - Name: XI MPLB-MP 1
+ID: 28 - Name: XI MPLB-MP 2
+ID: 29 - Name: XI MPLB-MP 3
+ID: 30 - Name: XI PPLG-RPL 1
+ID: 31 - Name: XI PPLG-RPL 2
+ID: 32 - Name: XI PS- BR 1
+ID: 33 - Name: XI PS- BR 2
+ID: 34 - Name: XI PS-BD 1
+ID: 35 - Name: XI TJKT-TK 1
+ID: 36 - Name: XI TJKT-TK 2
+ID: 37 - Name: XI TJKT-TR 1
+ID: 38 - Name: XII AKKUL-AK 1
+ID: 39 - Name: XII AKKUL-AK 2
+ID: 40 - Name: XII AKKUL-AK 3
+ID: 41 - Name: XII AKKUL-PB 1
+ID: 42 - Name: XII MPLB-ML 1
+ID: 43 - Name: XII MPLB-ML 2
+ID: 44 - Name: XII MPLB-MP 1
+ID: 45 - Name: XII MPLB-MP 2
+ID: 46 - Name: XII MPLB-MP 3
+ID: 47 - Name: XII PPLG-RPL 1
+ID: 48 - Name: XII PPLG-RPL 2
+ID: 49 - Name: XII PS 1- BR 1
+ID: 50 - Name: XII PS 1- BR 2
+ID: 51 - Name: XII PS-BD 1
+ID: 52 - Name: XII TJKT-TK 1
+ID: 53 - Name: XII TJKT-TK 2
+ID: 54 - Name: XII TJKT-TK 3
+
+--- ACTIVE ATTENDANCE SESSIONS ---
+ID: 12 - Class: XII AKKUL-AK 3 (ID: 40) - Subject: Akuntansi Dasar - Teacher: Yeni Sukmawati
+
+--- SISWA (STUDENTS) ---
+User: A Razib Ibrahim (ID: 228) - Class: XI TJKT-TK 2 (ID: 36)
+User: A'DILATUL MARWAH (ID: 229) - Class: XI AKKUL-AK 2 (ID: 22)
+User: ABDUL AZIS (ID: 230) - Class: XI TJKT-TK 2 (ID: 36)
+User: ABDUL AZIZ (ID: 231) - Class: XII PPLG-RPL 1 (ID: 47)
+User: ABDUL FAESAL FHIKRIH (ID: 232) - Class: X PPLG 2 (ID: 13)
+User: ABDUL RASID AL GIPARI (ID: 233) - Class: X AKKUL 4 (ID: 6)
+User: Abdurrahman Faizal (ID: 234) - Class: XII PPLG-RPL 1 (ID: 47)
+User: ABIGAEL MABAD SAPUTRA (ID: 235) - Class: XI TJKT-TK 2 (ID: 36)
+User: ACHMAD RAFFI HAMDANI (ID: 236) - Class: X PS 3 (ID: 17)
+User: ADE INTAN MAULANI (ID: 237) - Class: XI MPLB-MP 2 (ID: 28)
+User: ADE RAHAYU (ID: 238) - Class: XI AKKUL-AK 1 (ID: 21)
+User: ADELA NUR AZHAR (ID: 239) - Class: XI MPLB-MP 3 (ID: 29)
+User: ADELA PUSPYTA (ID: 240) - Class: X AKKUL 1 (ID: 3)
+User: ADELA SAPUTRI (ID: 241) - Class: X AKKUL 4 (ID: 6)
+User: ADEN FAHRI ATHORIQ (ID: 242) - Class: XI PPLG-RPL 1 (ID: 30)
+User: ADHIRA RICO FEBRYAN (ID: 243) - Class: X PPLG 3 (ID: 14)
+User: Adi Damar Ramadhani (ID: 244) - Class: XII AKKUL-PB 1 (ID: 41)
+User: ADIFTYA RAHMAD (ID: 245) - Class: XI PPLG-RPL 2 (ID: 31)
+User: ADINDA FADMA AYU MAULIDYA (ID: 246) - Class: XI AKKUL-AK 2 (ID: 22)
+User: ADINDA MAHARANI (ID: 247) - Class: XI AKKUL-AK 3 (ID: 23)

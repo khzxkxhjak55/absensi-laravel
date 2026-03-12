@@ -1,0 +1,84 @@
+=== Class: X PPLG 1 (ID: 12) ===
+Name: ALGY ALIF BASYAR
+Username/NISN: N/A
+Email: 0103792701@zie.id
+Password: password
+------------------------
+Name: AMAIRA NISSA RAMADHANI
+Username/NISN: N/A
+Email: amaira893@smp.belajar.id
+Password: password
+------------------------
+
+=== Class: X PPLG 2 (ID: 13) ===
+Name: ABDUL FAESAL FHIKRIH
+Username/NISN: N/A
+Email: 0098528812@zie.id
+Password: password
+------------------------
+Name: AKHDAN PRAJADISA
+Username/NISN: N/A
+Email: 0096558483@zie.id
+Password: password
+------------------------
+
+=== Class: X PPLG 3 (ID: 14) ===
+Name: ADHIRA RICO FEBRYAN
+Username/NISN: N/A
+Email: 0093323955@zie.id
+Password: password
+------------------------
+Name: AL FATH TAQIY FAUZAN HASANI
+Username/NISN: N/A
+Email: 0103433174@zie.id
+Password: password
+------------------------
+
+=== Class: XI PPLG-RPL 1 (ID: 30) ===
+Name: ADEN FAHRI ATHORIQ
+Username/NISN: N/A
+Email: ADENATHORIQ@GMAIL.COM
+Password: password
+------------------------
+Name: ADITYA SAPUTRA
+Username/NISN: N/A
+Email: ADITYASAPUTRA6879@GMAIL.COM
+Password: password
+------------------------
+
+=== Class: XI PPLG-RPL 2 (ID: 31) ===
+Name: ADIFTYA RAHMAD
+Username/NISN: N/A
+Email: ADIFTYA2@GMAIL.COM
+Password: password
+------------------------
+Name: ALYANDRA ADHYTIA SOPYAN
+Username/NISN: N/A
+Email: 0094906947@zie.id
+Password: password
+------------------------
+
+=== Class: XII PPLG-RPL 1 (ID: 47) ===
+Name: ABDUL AZIZ
+Username/NISN: N/A
+Email: 0083410868@zie.id
+Password: password
+------------------------
+Name: Abdurrahman Faizal
+Username/NISN: N/A
+Email: 0074827151@zie.id
+Password: password
+------------------------
+
+=== Class: XII PPLG-RPL 2 (ID: 48) ===
+Name: Ahmad Zidan
+Username/NISN: N/A
+Email: 0072140056@zie.id
+Password: password
+------------------------
+Name: AIRIL JAHRAN
+Username/NISN: N/A
+Email: 0085689927@zie.id
+Password: password
+------------------------
+

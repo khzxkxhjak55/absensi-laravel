@@ -10,7 +10,7 @@ class Teacher extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $fillable = ['user_id', 'nip'];
+    protected $fillable = ['user_id', 'nip', 'external_id'];
 
     public function user()
     {
@@ -32,5 +32,10 @@ class Teacher extends Model
     public function attendances()
     {
         return $this->hasMany(Attendance::class);
+    }
+
+    public function homeroomClass()
+    {
+        return $this->hasOne(SchoolClass::class, 'wali_kelas_id');
     }
 }

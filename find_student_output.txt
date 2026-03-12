@@ -1,0 +1,16 @@
+Class: XII MPLB-MP 2 (ID: 45)
+--- STUDENT ---
+Name: Agnia Siti Novianti
+Username/NISN: N/A
+Email: AGNIASITINOVIANTI@GMAIL.COM
+Password: password
+--- STUDENT ---
+Name: ALYA SANIYYAH
+Username/NISN: N/A
+Email: 0082711977@zie.id
+Password: password
+--- STUDENT ---
+Name: AULIA MAHARANI
+Username/NISN: N/A
+Email: 0084846842@zie.id
+Password: password

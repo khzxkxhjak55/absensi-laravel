@@ -11,7 +11,7 @@ class Student extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $fillable = ['user_id', 'class_id', 'nis'];
+    protected $fillable = ['user_id', 'class_id', 'nis', 'nisn', 'external_id'];
 
     public function user()
     {

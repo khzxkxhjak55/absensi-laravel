@@ -1,0 +1,16 @@
+=== DAFTAR AKUN TEST ===
+
+[ADMINISTRATOR]
+Email: admin@school.com
+Password: password
+
+[GURU]
+Nama: A Rahmat Dimyati
+Email / NIP: arahmat.dimyati@gmail.com / 198806112011011001
+Password: password
+
+[SISWA]
+Nama: A Razib Ibrahim
+Username / NISN: 0094218989
+Password: password
+

@@ -15,8 +15,54 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                </div>
-            </div>
+                    @if(\Illuminate\Support\Facades\Auth::user()->role === 'admin')
+                        <!-- Admin Specific Links -->
+                        <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
+                            {{ __('Kelola Pengguna') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.classes.index')" :active="request()->routeIs('admin.classes.*')">
+                            {{ __('Kelola Kelas') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.subjects.index')" :active="request()->routeIs('admin.subjects.*')">
+                            {{ __('Mata Pelajaran') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.schedules.index')" :active="request()->routeIs('admin.schedules.*')">
+                            {{ __('Jadwal') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.locations.index')" :active="request()->routeIs('admin.locations.*')">
+                            {{ __('Lokasi GPS') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.report')" :active="request()->routeIs('admin.report')">
+                            {{ __('Laporan') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.assessments.categories')" :active="request()->routeIs('admin.assessments.*')">
+                            {{ __('Kategori Penilaian') }}
+                        </x-nav-link>
+                    @endif
+
+                    @if(\Illuminate\Support\Facades\Auth::user()->role === 'guru')
+                        <x-nav-link :href="route('guru.classes.index')" :active="request()->routeIs('guru.classes.*')">
+                            {{ __('Kelas Saya') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('guru.assessments.index')" :active="request()->routeIs('guru.assessments.*')">
+                            {{ __('Beri Penilaian') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('guru.history')" :active="request()->routeIs('guru.history')">
+                            {{ __('Riwayat') }}
+                        </x-nav-link>
+                    @endif
+
+                    @if(\Illuminate\Support\Facades\Auth::user()->role === 'siswa')
+                        <x-nav-link :href="route('siswa.schedules')" :active="request()->routeIs('siswa.schedules')">
+                            {{ __('Jadwal') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('siswa.assessments.report')" :active="request()->routeIs('siswa.assessments.report')">
+                            {{ __('Rapor Sikap') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('siswa.history')" :active="request()->routeIs('siswa.history')">
+                            {{ __('Riwayat') }}
+                        </x-nav-link>
+                    @endif
 
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
@@ -70,6 +116,54 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            
+            @if(\Illuminate\Support\Facades\Auth::user()->role === 'admin')
+                <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
+                    {{ __('Kelola Pengguna') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.classes.index')" :active="request()->routeIs('admin.classes.*')">
+                    {{ __('Kelola Kelas') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.subjects.index')" :active="request()->routeIs('admin.subjects.*')">
+                    {{ __('Mata Pelajaran') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.schedules.index')" :active="request()->routeIs('admin.schedules.*')">
+                    {{ __('Jadwal') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.locations.index')" :active="request()->routeIs('admin.locations.*')">
+                    {{ __('Lokasi GPS') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.report')" :active="request()->routeIs('admin.report')">
+                    {{ __('Laporan') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.assessments.categories')" :active="request()->routeIs('admin.assessments.*')">
+                    {{ __('Kategori Penilaian') }}
+                </x-responsive-nav-link>
+            @endif
+
+            @if(\Illuminate\Support\Facades\Auth::user()->role === 'guru')
+                <x-responsive-nav-link :href="route('guru.classes.index')" :active="request()->routeIs('guru.classes.*')">
+                    {{ __('Kelas Saya') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('guru.assessments.index')" :active="request()->routeIs('guru.assessments.*')">
+                    {{ __('Beri Penilaian') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('guru.history')" :active="request()->routeIs('guru.history')">
+                    {{ __('Riwayat') }}
+                </x-responsive-nav-link>
+            @endif
+
+            @if(\Illuminate\Support\Facades\Auth::user()->role === 'siswa')
+                <x-responsive-nav-link :href="route('siswa.schedules')" :active="request()->routeIs('siswa.schedules')">
+                    {{ __('Jadwal') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('siswa.assessments.report')" :active="request()->routeIs('siswa.assessments.report')">
+                    {{ __('Rapor Sikap') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('siswa.history')" :active="request()->routeIs('siswa.history')">
+                    {{ __('Riwayat') }}
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->

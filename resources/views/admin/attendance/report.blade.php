@@ -19,65 +19,121 @@
             </div>
         </div>
 
-        <div class="bg-white p-6 rounded-3xl shadow-premium border border-white mb-8">
-            <form action="{{ route('admin.report') }}" method="GET" class="grid grid-cols-1 md:grid-cols-5 gap-4">
-                <div class="md:col-span-2 relative">
-                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        <div class="bg-white p-8 rounded-[2rem] shadow-premium border border-white mb-8 animate-slide-up stagger-1">
+            <h3 class="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] mb-6 flex items-center">
+                <svg class="w-4 h-4 mr-2 text-brand-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 4.5h18m-18 5h18m-18 5h18m-18 5h18"></path></svg>
+                Filter Laporan
+            </h3>
+            
+            <form action="{{ route('admin.report') }}" method="GET" class="space-y-6">
+                <!-- Row 1: Search & Core Filters -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+                    <!-- Search Input -->
+                    <div class="lg:col-span-2 group">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-wider mb-2 ml-1">Cari Siswa</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-brand-purple transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            </div>
+                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Ketik nama di sini..." 
+                                class="w-full pl-11 pr-4 py-3.5 rounded-2xl border-none bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-purple/20 transition-all font-bold text-gray-800 text-sm placeholder-gray-300 shadow-inner">
+                        </div>
                     </div>
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama siswa..." 
-                        class="w-full pl-11 pr-4 py-3 rounded-2xl border-gray-50 bg-gray-50/50 focus:bg-white focus:border-brand-purple focus:ring-0 transition-all font-bold text-gray-800 text-sm">
+
+                    <!-- Class Select -->
+                    <div class="lg:col-span-1 group">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-wider mb-2 ml-1">Kelas</label>
+                        <div class="relative">
+                            <select name="class_id" onchange="this.form.submit()" 
+                                class="w-full pl-4 pr-10 py-3.5 rounded-2xl border-none bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-purple/20 transition-all font-bold text-gray-800 text-sm cursor-pointer appearance-none shadow-inner">
+                                <option value="">Semua Kelas</option>
+                                @foreach($classes as $class)
+                                    <option value="{{ $class->id }}" {{ request('class_id') == $class->id ? 'selected' : '' }}>{{ $class->name }}</option>
+                                @endforeach
+                            </select>
+                            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-gray-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subject Select -->
+                    <div class="lg:col-span-1 group">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-wider mb-2 ml-1 text-ellipsis overflow-hidden whitespace-nowrap">Mata Pelajaran</label>
+                        <div class="relative">
+                            <select name="subject_id" onchange="this.form.submit()" 
+                                class="w-full pl-4 pr-10 py-3.5 rounded-2xl border-none bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-purple/20 transition-all font-bold text-gray-800 text-sm cursor-pointer appearance-none shadow-inner">
+                                <option value="">Semua Mapel</option>
+                                @foreach($subjects as $subject)
+                                    <option value="{{ $subject->id }}" {{ request('subject_id') == $subject->id ? 'selected' : '' }}>{{ $subject->name }}</option>
+                                @endforeach
+                            </select>
+                            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-gray-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Status Select -->
+                    <div class="lg:col-span-1 group">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-wider mb-2 ml-1 text-ellipsis overflow-hidden whitespace-nowrap">Status Kehadiran</label>
+                        <div class="relative">
+                            <select name="status" onchange="this.form.submit()" 
+                                class="w-full pl-4 pr-10 py-3.5 rounded-2xl border-none bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-purple/20 transition-all font-bold text-gray-800 text-sm cursor-pointer appearance-none shadow-inner">
+                                <option value="">Semua Status</option>
+                                <option value="hadir" {{ request('status') == 'hadir' ? 'selected' : '' }}>Hadir</option>
+                                <option value="terlambat" {{ request('status') == 'terlambat' ? 'selected' : '' }}>Terlambat</option>
+                                <option value="izin" {{ request('status') == 'izin' ? 'selected' : '' }}>Izin</option>
+                                <option value="sakit" {{ request('status') == 'sakit' ? 'selected' : '' }}>Sakit</option>
+                                <option value="alpha" {{ request('status') == 'alpha' ? 'selected' : '' }}>Alpha</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-gray-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Semester Select -->
+                    <div class="lg:col-span-1 group">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-wider mb-2 ml-1">Semester</label>
+                        <div class="relative">
+                            <select name="semester" onchange="this.form.submit()" 
+                                class="w-full pl-4 pr-10 py-3.5 rounded-2xl border-none bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-purple/20 transition-all font-bold text-gray-800 text-sm cursor-pointer appearance-none shadow-inner">
+                                <option value="">Semua Semester</option>
+                                <option value="1" {{ request('semester') == '1' ? 'selected' : '' }}>Semester 1 (Ganjil)</option>
+                                <option value="2" {{ request('semester') == '2' ? 'selected' : '' }}>Semester 2 (Genap)</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-gray-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                    <select name="class_id" onchange="this.form.submit()" 
-                        class="w-full px-4 py-3 rounded-2xl border-gray-50 bg-gray-50/50 focus:bg-white focus:border-brand-purple focus:ring-0 transition-all font-bold text-gray-800 text-sm cursor-pointer appearance-none"
-                        style="background-image: none;">
-                        <option value="">Semua Kelas</option>
-                        @foreach($classes as $class)
-                            <option value="{{ $class->id }}" {{ request('class_id') == $class->id ? 'selected' : '' }}>{{ $class->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div>
-                    <select name="subject_id" onchange="this.form.submit()" 
-                        class="w-full px-4 py-3 rounded-2xl border-gray-50 bg-gray-50/50 focus:bg-white focus:border-brand-purple focus:ring-0 transition-all font-bold text-gray-800 text-sm cursor-pointer appearance-none"
-                        style="background-image: none;">
-                        <option value="">Semua Mapel</option>
-                        @foreach($subjects as $subject)
-                            <option value="{{ $subject->id }}" {{ request('subject_id') == $subject->id ? 'selected' : '' }}>{{ $subject->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div>
-                    <select name="status" onchange="this.form.submit()" 
-                        class="w-full px-4 py-3 rounded-2xl border-gray-50 bg-gray-50/50 focus:bg-white focus:border-brand-purple focus:ring-0 transition-all font-bold text-gray-800 text-sm cursor-pointer appearance-none"
-                        style="background-image: none;">
-                        <option value="">Semua Status</option>
-                        <option value="hadir" {{ request('status') == 'hadir' ? 'selected' : '' }}>Hadir</option>
-                        <option value="terlambat" {{ request('status') == 'terlambat' ? 'selected' : '' }}>Terlambat</option>
-                        <option value="izin" {{ request('status') == 'izin' ? 'selected' : '' }}>Izin</option>
-                        <option value="sakit" {{ request('status') == 'sakit' ? 'selected' : '' }}>Sakit</option>
-                        <option value="alpha" {{ request('status') == 'alpha' ? 'selected' : '' }}>Alpha</option>
-                    </select>
-                </div>
-                <div>
-                    <select name="semester" onchange="this.form.submit()" 
-                        class="w-full px-4 py-3 rounded-2xl border-gray-50 bg-gray-50/50 focus:bg-white focus:border-brand-purple focus:ring-0 transition-all font-bold text-gray-800 text-sm cursor-pointer appearance-none">
-                        <option value="">Semua Semester</option>
-                        <option value="1" {{ request('semester') == '1' ? 'selected' : '' }}>Semester 1 (Ganjil)</option>
-                        <option value="2" {{ request('semester') == '2' ? 'selected' : '' }}>Semester 2 (Genap)</option>
-                    </select>
-                </div>
-                <div class="md:col-span-5 flex justify-end items-center space-x-3">
-                    @if(request()->anyFilled(['search', 'class_id', 'subject_id', 'status', 'semester']))
-                        <a href="{{ route('admin.report') }}" class="text-sm font-bold text-gray-400 hover:text-red-500 transition-all px-4">Reset Filter</a>
-                    @endif
-                    <button type="submit" class="bg-gray-800 text-white px-8 py-3 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-gray-900 transition-all shadow-lg active:scale-95">
-                        Terapkan Filter
-                    </button>
+
+                <!-- Action Row -->
+                <div class="flex flex-col sm:flex-row items-center justify-between pt-4 border-t border-gray-50">
+                    <div class="flex items-center space-x-2 text-gray-400 text-[10px] font-bold uppercase tracking-widest mb-4 sm:mb-0">
+                        <svg class="w-4 h-4 text-brand-orange" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                        <span>Data diperbarui secara real-time</span>
+                    </div>
+
+                    <div class="flex items-center space-x-4 w-full sm:w-auto">
+                        @if(request()->anyFilled(['search', 'class_id', 'subject_id', 'status', 'semester']))
+                            <a href="{{ route('admin.report') }}" class="text-xs font-black text-gray-400 hover:text-red-500 transition-all p-2 uppercase tracking-widest">
+                                Reset Filter
+                            </a>
+                        @endif
+                        <button type="submit" class="flex-1 sm:flex-none bg-gray-800 text-white px-10 py-3.5 rounded-2xl font-black text-xs uppercase tracking-[0.2em] hover:bg-black transition-all shadow-xl shadow-gray-200 active:scale-95 group">
+                            <span class="flex items-center justify-center">
+                                Terapkan Filter
+                                <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </span>
+                        </button>
+                    </div>
                 </div>
             </form>
         </div>
+
 
         @if($classSummary)
         <div class="mb-8 animate-slide-up">
@@ -182,7 +238,9 @@
                         <tr>
                             <td colspan="5" class="px-8 py-20 text-center">
                                 <div class="flex flex-col items-center">
-                                    <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center text-3xl mb-4">📭</div>
+                                    <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center text-gray-300 mb-4">
+                                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0a2 2 0 01-2 2H6a2 2 0 01-2-2m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+                                    </div>
                                     <p class="text-gray-400 font-bold">Belum ada data absensi hari ini.</p>
                                 </div>
                             </td>

@@ -32,91 +32,20 @@
         .delay-200 { animation-delay: 0.2s; }
         .delay-300 { animation-delay: 0.3s; }
 
-        /* CSS Robot Character */
-        .robot-container {
-            width: 200px;
-            height: 300px;
-            position: relative;
-            margin: 0 auto;
+        /* Added CSS class for the floating 3D illustration */
+        .floating-img {
+            animation: floatObject 6s ease-in-out infinite;
         }
-        .head {
-            width: 120px;
-            height: 100px;
-            background: #E0E7FF; /* Indigo 100 */
-            border-radius: 40px 40px 20px 20px;
-            position: absolute;
-            top: 20px;
-            left: 40px;
-            border: 4px solid #4338CA; /* Indigo 700 */
-            z-index: 2;
-            overflow: hidden;
+        @keyframes floatObject {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
         }
-        .face {
-            width: 80%;
-            height: 60%;
-            background: #4338CA;
-            border-radius: 20px;
-            position: absolute;
-            top: 20px;
-            left: 10%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(50%); }
         }
-        .eye {
-            width: 12px;
-            height: 12px;
-            background: #fff;
-            border-radius: 50%;
-            animation: blink 4s infinite;
-        }
-        @keyframes blink {
-            90% { transform: scaleY(1); }
-            95% { transform: scaleY(0.1); }
-            100% { transform: scaleY(1); }
-        }
-        .body {
-            width: 140px;
-            height: 160px;
-            background: #C7D2FE; /* Indigo 200 */
-            border-radius: 30px;
-            position: absolute;
-            top: 110px;
-            left: 30px;
-            border: 4px solid #4338CA;
-            z-index: 1;
-        }
-        .arm-l, .arm-r {
-            width: 30px;
-            height: 100px;
-            background: #E0E7FF;
-            border: 4px solid #4338CA;
-            border-radius: 15px;
-            position: absolute;
-            top: 130px;
-        }
-        .arm-l { left: -10px; transform: rotate(10deg); }
-        .arm-r { right: -10px; transform: rotate(-10deg); }
-        .antenna {
-            width: 8px;
-            height: 30px;
-            background: #4338CA;
-            position: absolute;
-            top: -10px;
-            left: 96px;
-            z-index: 0;
-        }
-        .antenna::after {
-            content: '';
-            width: 16px;
-            height: 16px;
-            background: #EF4444;
-            border-radius: 50%;
-            position: absolute;
-            top: -16px;
-            left: -4px;
-            border: 2px solid #4338CA;
+        @keyframes popIn {
+            to { transform: scale(1); }
         }
     </style>
 </head>
@@ -136,18 +65,86 @@
             </div>
         </div>
 
-        <!-- Animated Character -->
-        <div class="robot-container fade-in-up mb-8">
-            <div class="antenna"></div>
-            <div class="head">
-                <div class="face">
-                    <div class="eye"></div>
-                    <div class="eye"></div>
+        <!-- Premium HTML/CSS ID Card Illustration -->
+        <div class="relative w-48 h-64 mx-auto mb-10 pt-6 floating-img" style="perspective: 1000px;">
+            
+            <!-- Card Body -->
+            <div class="w-full h-full bg-white/60 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/80 overflow-hidden relative z-10 flex flex-col transform rotate-[-3deg] transition-transform duration-500 hover:rotate-0 hover:scale-105">
+                
+                <!-- Header / School Colors -->
+                <div class="h-16 bg-gradient-to-r from-indigo-600 to-purple-600 relative overflow-hidden">
+                    <div class="absolute bottom-0 left-0 w-full h-3 bg-white/20"></div>
+                    <div class="p-3 flex justify-between items-center relative z-10">
+                        <div class="w-7 h-7 bg-white/30 rounded-full flex justify-center items-center backdrop-blur-sm">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path></svg>
+                        </div>
+                        <div class="text-white text-right">
+                            <div class="text-[8px] font-black uppercase tracking-widest opacity-90">Kartu Pelajar</div>
+                            <div class="text-[6px] font-bold opacity-75">High School</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Diagonal Cut Effect -->
+                    <div class="absolute -bottom-6 -right-6 w-20 h-20 bg-orange-400/80 rounded-full blur-xl mix-blend-overlay opacity-50"></div>
+                </div>
+
+                <!-- Student Info -->
+                <div class="flex-1 p-4 flex flex-col items-center relative z-10 bg-gradient-to-b from-white/40 to-white/10">
+                    <!-- Avatar Profile -->
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-[14px] border-[3px] border-white shadow-md overflow-hidden flex items-center justify-center -mt-8 mb-2 relative group">
+                        <!-- Generic Avatar SVG -->
+                        <svg class="w-10 h-10 text-indigo-300 mt-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        
+                        <!-- Scanning Effect Overlay (Animates) -->
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-green-400/30 to-transparent h-[200%] animate-[scan_2s_ease-in-out_infinite]"></div>
+                    </div>
+
+                    <!-- Fake Text Lines -->
+                    <div class="w-3/4 h-2 bg-gray-200 rounded-full mb-1.5 shadow-inner"></div>
+                    <div class="w-1/2 h-1.5 bg-gray-100 rounded-full mb-3 shadow-inner"></div>
+
+                    <div class="w-full space-y-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-3 h-3 rounded box-border border-2 border-indigo-100 bg-indigo-50 flex items-center justify-center"><div class="w-1 h-1 rounded-full bg-indigo-400"></div></div>
+                            <div class="flex-1 h-1.5 bg-gray-100 rounded-full"></div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-3 h-3 rounded box-border border-2 border-orange-100 bg-orange-50 flex items-center justify-center"><div class="w-1 h-1 rounded-full bg-orange-400"></div></div>
+                            <div class="flex-1 h-1.5 bg-gray-100 rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto w-full pt-2">
+                        <!-- Fake Barcode -->
+                        <div class="w-full h-6 flex items-center justify-between opacity-50 px-1">
+                            <div class="w-1 h-full bg-gray-800 rounded-sm"></div>
+                            <div class="w-1.5 h-full bg-gray-800 rounded-sm"></div>
+                            <div class="w-0.5 h-full bg-gray-800 rounded-sm"></div>
+                            <div class="w-1 h-full bg-gray-800 rounded-sm"></div>
+                            <div class="w-2 h-full bg-gray-800 rounded-sm"></div>
+                            <div class="w-0.5 h-full bg-gray-800 rounded-sm"></div>
+                            <div class="w-1.5 h-full bg-gray-800 rounded-sm"></div>
+                            <div class="w-0.5 h-full bg-gray-800 rounded-sm"></div>
+                            <div class="w-1.5 h-full bg-gray-800 rounded-sm"></div>
+                            <div class="w-0.5 h-full bg-gray-800 rounded-sm"></div>
+                            <div class="w-1 h-full bg-gray-800 rounded-sm"></div>
+                            <div class="w-1.5 h-full bg-gray-800 rounded-sm"></div>
+                            <div class="w-2 h-full bg-gray-800 rounded-sm"></div>
+                            <div class="w-0.5 h-full bg-gray-800 rounded-sm"></div>
+                            <div class="w-1 h-full bg-gray-800 rounded-sm"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Badge -->
+                <div class="absolute top-12 right-2 w-7 h-7 bg-green-500 border-2 border-white rounded-full shadow-lg flex items-center justify-center text-white scale-0" style="animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1s forwards;">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                 </div>
             </div>
-            <div class="arm-l"></div>
-            <div class="body"></div>
-            <div class="arm-r"></div>
+            
+            <!-- Decorative Floating Elements -->
+            <div class="absolute -z-10 -right-6 top-1/2 w-14 h-14 bg-orange-400/20 rounded-xl rotate-12 backdrop-blur-md" style="animation: float 3s ease-in-out infinite;"></div>
+            <div class="absolute -z-10 -left-6 bottom-4 w-16 h-16 bg-indigo-500/20 rounded-full backdrop-blur-md" style="animation: float 4s ease-in-out infinite 1s;"></div>
         </div>
 
         <!-- Title & Text -->

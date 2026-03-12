@@ -46,11 +46,11 @@
             @endif
 
             <div>
-                <label for="email" class="block text-sm font-medium text-gray-600 mb-1">{{ __('Alamat Email') }}</label>
-                <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus 
+                <label for="username" class="block text-sm font-medium text-gray-600 mb-1">{{ __('Username / NISN / NIP') }}</label>
+                <input id="username" type="text" name="username" value="{{ old('username') }}" required autofocus 
                     class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-100 focus:border-[#6C5DD3] focus:ring-2 focus:ring-[#6C5DD3]/20 outline-none transition-all text-gray-700 placeholder-gray-300"
-                    placeholder="nama@sekolah.sch.id">
-                <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                    placeholder="Masukkan NISN atau NIP">
+                <x-input-error :messages="$errors->get('username')" class="mt-2" />
             </div>
 
             <div>

@@ -34,11 +34,11 @@ class RouteServiceProvider extends ServiceProvider
             $sessionId = $request->session()->getId();
 
             return [
-                Limit::perMinute(30)->by($user?->id)->response(function() {
+                Limit::perMinute(100)->by($user?->id)->response(function() {
                     return redirect()->route('siswa.dashboard')->with('error', 'Terlalu banyak permintaan absensi. Silakan tunggu sebentar.');
                 }),
-                Limit::perMinute(10)->by($ip),
-                Limit::perMinute(5)->by($sessionId),
+                Limit::perMinute(60)->by($ip),
+                Limit::perMinute(60)->by($sessionId),
             ];
         });
 
